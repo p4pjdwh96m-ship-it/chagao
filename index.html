@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>찾아줘! - 분실물 매칭</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#222}
+
+header{background:#5368e8;color:white;padding:25px;text-align:center}
+
+main{max-width:650px;margin:25px auto;padding:16px}
+
+.card{background:white;padding:20px;border-radius:16px;margin-bottom:18px;box-shadow:0 3px 12px #ddd}
+
+h2{margin-top:0}
+
+input,textarea,select{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #ddd;border-radius:9px;font-size:16px}
+
+button{background:#5368e8;color:white;border:0;border-radius:9px;padding:13px 18px;font-size:16px;cursor:pointer}
+
+.item{padding:14px;border-bottom:1px solid #eee}
+
+.item small{color:#777}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🔎 찾아줘!</h1>
+
+<p>잃어버린 물건을 함께 찾아요</p>
+
+</header>
+
+<main>
+
+<section class="card">
+
+<h2>📦 분실물 등록</h2>
+
+<input id="title" placeholder="물건 이름">
+
+<input id="place" placeholder="잃어버린 장소">
+
+<textarea id="description" placeholder="물건의 특징을 적어주세요"></textarea>
+
+<button onclick="addItem('분실')">분실물 등록하기</button>
+
+</section>
+
+<section class="card">
+
+<h2>🙌 습득물 등록</h2>
+
+<input id="foundTitle" placeholder="주운 물건 이름">
+
+<input id="foundPlace" placeholder="주운 장소">
+
+<textarea id="foundDescription" placeholder="물건의 특징을 적어주세요"></textarea>
+
+<button onclick="addItem('습득')">습득물 등록하기</button>
+
+</section>
+
+<section class="card">
+
+<h2>📋 등록된 물건</h2>
+
+<div id="list">등록된 물건이 없습니다.</div>
+
+</section>
+
+</main>
+
+<script>
+
+let items=JSON.parse(localStorage
